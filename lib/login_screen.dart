@@ -3,6 +3,8 @@ import 'package:firebase_auth/firebase_auth.dart';
 
 import 'auth_service.dart';
 import 'signup_screen.dart';
+import 'forgot_password_screen.dart';
+import 'remember_service.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -17,6 +19,7 @@ class _LoginScreenState extends State<LoginScreen> {
   final _password = TextEditingController();
   bool _loading = false;
   bool _hidePass = true;
+  bool _remember = false;
 
   Future<void> _login() async {
     if (!_formKey.currentState!.validate()) return;
@@ -26,6 +29,7 @@ class _LoginScreenState extends State<LoginScreen> {
         _email.text.trim(),
         _password.text,
       );
+      await saveRememberMe(_remember);
       if (mounted) goToHome(context, role);
     } on FirebaseAuthException catch (e) {
       _showMsg(authErrorMessage(e));
@@ -85,6 +89,26 @@ class _LoginScreenState extends State<LoginScreen> {
                   ),
                   validator: (v) =>
                       (v == null || v.isEmpty) ? 'Enter your password' : null,
+                ),
+                Row(
+                  children: [
+                    Checkbox(
+                      value: _remember,
+                      onChanged: (value) =>
+                          setState(() => _remember = value ?? false),
+                    ),
+                    const Text('Remember me'),
+                    const Spacer(),
+                    TextButton(
+                      onPressed: () => Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (_) => const ForgotPasswordScreen(),
+                        ),
+                      ),
+                      child: const Text('Forgot password?'),
+                    ),
+                  ],
                 ),
                 const SizedBox(height: 20),
                 SizedBox(
