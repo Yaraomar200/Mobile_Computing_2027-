@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 
+import 'cart_screen.dart';
 import 'models.dart';
 import 'product_details_screen.dart';
 import 'shared_widgets.dart';
@@ -13,7 +14,10 @@ class CategoryProductsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text(category.name)),
+      appBar: AppBar(
+        title: Text(category.name),
+        actions: const [CartIconButton()],
+      ),
       body: StreamBuilder<QuerySnapshot<Map<String, dynamic>>>(
         stream: FirebaseFirestore.instance
             .collection('equipment')

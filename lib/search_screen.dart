@@ -3,6 +3,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:speech_to_text/speech_to_text.dart';
 
 import 'barcode_scanner_screen.dart';
+import 'cart_screen.dart';
 import 'models.dart';
 import 'product_details_screen.dart';
 import 'shared_widgets.dart';
@@ -158,7 +159,10 @@ class _SearchScreenState extends State<SearchScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Search')),
+      appBar: AppBar(
+        title: const Text('Search'),
+        actions: const [CartIconButton()],
+      ),
       body: Column(
         children: [
           Padding(
